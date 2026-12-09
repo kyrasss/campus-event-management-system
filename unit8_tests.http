@@ -1,0 +1,53 @@
+## 1. Create an event
+POST http://localhost:8080/api/events
+Content-Type: application/json
+
+{
+  "name": "Cybersecurity Workshop",
+  "location": "Room A"
+}
+
+### 2. Get all events
+GET http://localhost:8080/api/events
+
+### 3. Get event by ID
+GET http://localhost:8080/api/events/1
+
+### 4. Update an event
+PUT http://localhost:8080/api/events/1
+Content-Type: application/json
+
+{
+  "name": "AI and Cybersecurity Workshop",
+  "location": "Room B"
+}
+
+### 5. Search by location
+GET http://localhost:8080/api/events/location/Room%20B
+
+### 6. Create a duplicate event
+POST http://localhost:8080/api/events
+Content-Type: application/json
+
+{
+  "name": "AI and Cybersecurity Workshop",
+  "location": "Room B"
+}
+
+### 7. Submit invalid data
+POST http://localhost:8080/api/events
+Content-Type: application/json
+
+{
+  "name": "",
+  "location": ""
+}
+
+### 8. Delete an event
+DELETE http://localhost:8080/api/events/1
+
+### 9. Verify deletion
+GET http://localhost:8080/api/events
+
+### 10. Request nonexistent event
+GET http://localhost:8080/api/events/99999

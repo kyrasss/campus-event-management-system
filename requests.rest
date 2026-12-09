@@ -1,0 +1,236 @@
+### 1. Retrieve all events
+GET http://localhost:8080/api/events
+
+### 2. Retrieve event by ID
+GET http://localhost:8080/api/events/1
+
+### 3. Test invalid event ID
+GET http://localhost:8080/api/events/999
+
+### 4. Create a new event
+POST http://localhost:8080/api/events
+Content-Type: application/json
+
+{
+  "id": 4,
+  "name": "Student Conference",
+  "location": "Main Auditorium"
+}
+
+### 5. Update the new event
+PUT http://localhost:8080/api/events/4
+Content-Type: application/json
+
+{
+  "id": 4,
+  "name": "Updated Student Conference",
+  "location": "Conference Center"
+}
+
+### 6. Retrieve updated event
+GET http://localhost:8080/api/events/4
+
+### 7. Delete the event
+DELETE http://localhost:8080/api/events/4
+
+### 8. Confirm event was deleted
+GET http://localhost:8080/api/events/4
+
+### 9. Search events by location
+GET http://localhost:8080/api/events/search?location=Science%20Hall
+
+### Create a database event
+POST http://localhost:8080/api/events
+Content-Type: application/json
+
+{
+  "name": "Persistent Event",
+  "location": "Room C"
+}
+
+
+### Get all events
+GET http://localhost:8080/api/events
+
+### Update event
+PUT http://localhost:8080/api/events/1
+Content-Type: application/json
+
+{
+  "name": "Updated Event",
+  "location": "Room D"
+}
+
+### Delete event
+DELETE http://localhost:8080/api/events/1
+
+### Get nonexistent event
+GET http://localhost:8080/api/events/999
+
+### Create event for location search
+POST http://localhost:8080/api/events
+Content-Type: application/json
+
+{
+  "name": "Campus Workshop",
+  "location": "Room C"
+}
+
+### Find events in Room C
+GET http://localhost:8080/api/events/location/Room%20C
+
+
+### TEST: Invalid POST - Empty Event Name
+POST http://localhost:8080/api/events
+Content-Type: application/json
+
+{
+  "name": "",
+  "location": "Room A"
+}
+
+### TEST: Invalid POST - Empty Location
+POST http://localhost:8080/api/events
+Content-Type: application/json
+
+{
+  "name": "Campus Workshop",
+  "location": ""
+}
+
+### Assignment 2 - POST Create Event
+POST http://localhost:8080/api/events
+Content-Type: application/json
+
+{
+  "name": "Cybersecurity Workshop",
+  "location": "Room A"
+}
+
+### Assignment 2 - GET All Events
+GET http://localhost:8080/api/events
+
+### Assignment 2 - GET Event by ID
+GET http://localhost:8080/api/events/1
+
+### Assignment 2 - PUT Update Event
+PUT http://localhost:8080/api/events/1
+Content-Type: application/json
+
+{
+  "name": "Advanced Cybersecurity Workshop",
+  "location": "Room B"
+}
+
+### Assignment 2 - DELETE Event
+DELETE http://localhost:8080/api/events/1
+
+### Create Event for Location Search
+POST http://localhost:8080/api/events
+Content-Type: application/json
+
+{
+  "name": "Campus Technology Fair",
+  "location": "Room A"
+}
+
+### Assignment 2 - Invalid POST (Missing Name)
+POST http://localhost:8080/api/events
+Content-Type: application/json
+
+{
+  "location": "Room A"
+}
+
+### Assignment 2 - Invalid GET (Non-Existent ID)
+GET http://localhost:8080/api/events/99999
+
+
+### Unit 4 - Create Event
+POST http://localhost:8080/api/events
+Content-Type: application/json
+
+{
+  "name": "Tech Workshop",
+  "location": "Room A"
+}
+
+### Unit 4 - Get All Events
+GET http://localhost:8080/api/events
+
+### Unit 4 - Update Event
+PUT http://localhost:8080/api/events/1
+Content-Type: application/json
+
+{
+  "name": "Updated Tech Workshop",
+  "location": "Room B"
+}
+
+### Unit 4 - Delete Event
+DELETE http://localhost:8080/api/events/2
+
+### Unit 4 - Invalid Event
+POST http://localhost:8080/api/events
+Content-Type: application/json
+
+{
+  "name": "",
+  "location": ""
+}
+
+### Unit 4 - Duplicate Test 1
+POST http://localhost:8080/api/events
+Content-Type: application/json
+
+{
+  "name": "Campus Conference",
+  "location": "Hall A"
+}
+
+###
+
+### Unit 4 - Duplicate Test 2
+POST http://localhost:8080/api/events
+Content-Type: application/json
+
+{
+  "name": "Campus Conference",
+  "location": "Hall A"
+}
+
+### Unit 5 - Valid Event
+POST http://localhost:8080/api/events
+Content-Type: application/json
+
+{
+  "name": "Unit 5 Workshop",
+  "location": "Room 205"
+}
+
+###
+
+### Unit 5 - Invalid Event
+POST http://localhost:8080/api/events
+Content-Type: application/json
+
+{
+  "name": "",
+  "location": ""
+}
+
+###
+
+### Unit 5 - Duplicate Event
+POST http://localhost:8080/api/events
+Content-Type: application/json
+
+{
+  "name": "Unit 5 Workshop",
+  "location": "Room 205"
+}
+
+###
+
+### Unit 5 - Non-existent Event
+GET http://localhost:8080/api/events/99999
